@@ -106,7 +106,19 @@ function RatioDisplay({ water, coffee, ice, isIced }) {
 }
 
 export default function FilterCoffeeCalculator() {
-  const [recipes, setRecipes] = useState(defaultRecipes);
+  const [recipes, setRecipes] = useState(() => {
+    try {
+      const saved = localStorage.getItem("mintcoffee_recipes");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return [
+          ...defaultRecipes,
+          ...parsed.filter((r) => r.isCustom),
+        ];
+      }
+    } catch (e) {}
+    return defaultRecipes;
+  });
   const [selectedId, setSelectedId] = useState(1);
   const [portion, setPortion] = useState(1);
   const [activeTab, setActiveTab] = useState("brew");
@@ -125,6 +137,11 @@ export default function FilterCoffeeCalculator() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    const customOnly = recipes.filter((r) => r.isCustom);
+    localStorage.setItem("mintcoffee_recipes", JSON.stringify(customOnly));
+  }, [recipes]);
 
   const set = (key, val) => setForm((f) => ({ ...f, [key]: val }));
   const setStep = (i, key, val) => setForm((f) => {

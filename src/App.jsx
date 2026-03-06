@@ -46,10 +46,12 @@ const defaultRecipes = [
     reference: "https://youtu.be/B0twDujnvpc",
     isCustom: false,
     steps: (coffee, water, ice) => [
-      { time: "0:00", action: "Add Ice", pour: ice, note: "Place ice in server" },
-      { time: "0:00", action: "1st Pour", pour: 40, note: "Slow pour over grounds" },
-      { time: "0:40", action: "2nd Pour", pour: 60, note: "Slow pour" },
-      { time: "1:10", action: "3rd Pour", pour: 50, note: "Final pour, allow to drain" },
+      { time: "0:00", action: "1st Pour", pour: 40, note: "Start timer. Pour water for 10 seconds." },
+      { time: "0:10", action: "Stir", pour: 0, note: "Stir 2–3 times with a spoon to ensure all grounds are wet." },
+      { time: "0:40", action: "2nd Pour", pour: 60, note: "Pour for 10 seconds with more strength to extract sweetness." },
+      { time: "1:10", action: "3rd Pour", pour: 50, note: "Pour gently and carefully for 10 seconds." },
+      { time: "1:20", action: "Stir", pour: 0, note: "Stir the surface once in a circular motion with a spoon." },
+      { time: "2:10", action: "Finish", pour: 0, note: "Target finish time. Remove the dripper." },
     ],
   },
   {
